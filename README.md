@@ -27,6 +27,12 @@ Aplicação React interativa (`semana_10/`) construída com Vite e Tailwind CSS:
 - **Carrinho de Compras (`Carrinho`):** Renderiza um catálogo estático com `.map()`, adiciona itens imutavelmente usando spread operator (`[...carrinho, novoItem]`), remove itens com `.filter()` e calcula o total como estado derivado com `.reduce()`.
 - **Checkout Controlado:** Valida o campo de nome na submissão, exibindo feedback visual de erro ou confirmação e limpando o carrinho após um pedido válido.
 
+### Semana 11 — Lifting State Up e useEffect
+Gerenciador de tarefas (`semana_11/`) usando React, Vite e Tailwind CSS:
+- **Estado Elevado (`App`):** Centraliza tarefas e filtro no componente pai, distribuindo dados e callbacks para os componentes irmãos `Formulario` e `Lista`.
+- **Sincronização da Aba:** Um `useEffect` monitora as tarefas e atualiza o `document.title` com a quantidade de pendências ou a confirmação de conclusão total.
+- **Timer de Sessão:** Um intervalo controlado por `useEffect` contabiliza a duração da sessão e executa cleanup ao desmontar o componente.
+
 ## Reflexões Técnicas (Para Pensar)
 
 ### Semana 08 — Abordagem Imperativa vs. Declarativa e o Virtual DOM
@@ -40,10 +46,14 @@ Aplicação React interativa (`semana_10/`) construída com Vite e Tailwind CSS:
 ### Semana 10 — Imutabilidade do Estado e Spread Operator
 Não devemos mutar o estado diretamente com operações como `carrinho.push(item)` porque o React compara referências de memória para detectar mudanças. Ao alterar o mesmo array, sua referência é mantida e o React pode não identificar que precisa re-renderizar a interface. O spread operator em `[...carrinho, item]` cria um novo array, portanto uma nova referência, preservando a imutabilidade e permitindo que o React atualize a tela de forma previsível.
 
+### Semana 11 — Dependências do useEffect e Fluxo do Lifting State Up
+Omitir o array de dependências do `useEffect` faz com que o efeito execute após todas as renderizações do componente: na montagem inicial e em qualquer atualização de estado ou props. Se esse efeito atualizar algum estado, ele pode causar loops infinitos de renderização. No lifting state up, o estado compartilhado é movido para o componente pai comum mais próximo. O fluxo do React permanece unidirecional: os dados descem do pai para filhos e irmãos via `props`, enquanto os eventos sobem dos filhos para o pai por funções de callback também passadas via `props`.
+
 ## Arquivos do Repositório
 
 - `semana_08/`: Projeto React (Vite) contendo `src/App.jsx` e os componentes `Header`, `Footer`, `Card` e `Lista` em `src/components/`.
 - `semana_09/`: Projeto React (Vite + Tailwind CSS) contendo `tailwind.config.js` e os componentes `Button`, `Badge`, `Input`, `Card` e `Alert`.
 - `semana_10/`: Projeto React (Vite + Tailwind CSS) com os componentes `Contador` e `Carrinho`, incluindo checkout controlado e validação.
+- `semana_11/`: Projeto React (Vite + Tailwind CSS) com lifting state up, gerenciador de tarefas, sincronização de título e timer com cleanup.
 - `.gitignore`: Configuração para ignorar dependências locais (`node_modules/`) e arquivos de build.
 - `README.md`: Documentação e estrutura explicativa completa do repositório.
