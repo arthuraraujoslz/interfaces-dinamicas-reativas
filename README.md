@@ -33,6 +33,12 @@ Gerenciador de tarefas (`semana_11/`) usando React, Vite e Tailwind CSS:
 - **Sincronização da Aba:** Um `useEffect` monitora as tarefas e atualiza o `document.title` com a quantidade de pendências ou a confirmação de conclusão total.
 - **Timer de Sessão:** Um intervalo controlado por `useEffect` contabiliza a duração da sessão e executa cleanup ao desmontar o componente.
 
+### Semana 12 — React Router e SPA
+Aplicação de página única (`semana_12/`) com React Router e Tailwind CSS:
+- **Navegação Multi-página:** O `BrowserRouter` organiza as rotas de Home e Listagem, com `NavLink` indicando visualmente a rota ativa.
+- **Layout Reutilizável:** O componente `Layout` concentra navegação e rodapé, enquanto o `Outlet` renderiza cada rota filha sem repetir a estrutura.
+- **Rota Dinâmica:** A rota `/item/:id` usa `useParams` para encontrar dados na fonte única `ITENS` e exibir os detalhes de cada item.
+
 ## Reflexões Técnicas (Para Pensar)
 
 ### Semana 08 — Abordagem Imperativa vs. Declarativa e o Virtual DOM
@@ -49,11 +55,15 @@ Não devemos mutar o estado diretamente com operações como `carrinho.push(item
 ### Semana 11 — Dependências do useEffect e Fluxo do Lifting State Up
 Omitir o array de dependências do `useEffect` faz com que o efeito execute após todas as renderizações do componente: na montagem inicial e em qualquer atualização de estado ou props. Se esse efeito atualizar algum estado, ele pode causar loops infinitos de renderização. No lifting state up, o estado compartilhado é movido para o componente pai comum mais próximo. O fluxo do React permanece unidirecional: os dados descem do pai para filhos e irmãos via `props`, enquanto os eventos sobem dos filhos para o pai por funções de callback também passadas via `props`.
 
+### Semana 12 — Roteamento Tradicional vs. SPA com React Router
+No roteamento tradicional do HTML, cada clique em um link faz uma nova requisição HTTP ao servidor, baixa um arquivo `.html` completo e recarrega toda a página, causando a sensação de tela piscando e a perda do estado mantido em memória. Em uma SPA com React Router, o navegador carrega um único `index.html` inicial e o JavaScript intercepta a mudança de URL pela History API, trocando apenas os componentes necessários de forma instantânea, sem recarregar a página e preservando o estado da aplicação.
+
 ## Arquivos do Repositório
 
 - `semana_08/`: Projeto React (Vite) contendo `src/App.jsx` e os componentes `Header`, `Footer`, `Card` e `Lista` em `src/components/`.
 - `semana_09/`: Projeto React (Vite + Tailwind CSS) contendo `tailwind.config.js` e os componentes `Button`, `Badge`, `Input`, `Card` e `Alert`.
 - `semana_10/`: Projeto React (Vite + Tailwind CSS) com os componentes `Contador` e `Carrinho`, incluindo checkout controlado e validação.
 - `semana_11/`: Projeto React (Vite + Tailwind CSS) com lifting state up, gerenciador de tarefas, sincronização de título e timer com cleanup.
+- `semana_12/`: Projeto React (Vite + Tailwind CSS + React Router) com layout compartilhado, rotas aninhadas e detalhes dinâmicos por `id`.
 - `.gitignore`: Configuração para ignorar dependências locais (`node_modules/`) e arquivos de build.
 - `README.md`: Documentação e estrutura explicativa completa do repositório.
