@@ -1,5 +1,18 @@
 # Desenvolvimento de Interfaces Dinâmicas e Reativas — Atividades Acadêmicas
 
+## Link do Deploy (Projeto Final)
+
+[https://interfaces-dinamicas-reativas.vercel.app](https://interfaces-dinamicas-reativas.vercel.app)
+
+Para executar o Projeto Final localmente:
+
+```bash
+git clone https://github.com/arthuraraujoslz/interfaces-dinamicas-reativas.git
+cd interfaces-dinamicas-reativas/semana_15_16
+npm install
+npm run dev
+```
+
 Este repositório contém as soluções dos desafios e projetos desenvolvidos para a disciplina de Desenvolvimento de Interfaces Dinâmicas e Reativas, cobrindo desde os fundamentos de React, sintaxe JSX e componentização até a criação de Design Systems reutilizáveis com Tailwind CSS.
 
 ## Sobre o Projeto
@@ -51,6 +64,12 @@ Portfólio modular (`semana_14/`) criado com React, Vite, Tailwind CSS e React R
 - **Tema Persistente:** O `ThemeContext` controla o tema claro/escuro, aplica a classe `dark` ao documento e salva a preferência no `localStorage`.
 - **Projetos Dinâmicos:** Um serviço e custom hook conectam a página de projetos à API pública do GitHub para listar automaticamente os repositórios.
 
+### Semana 15/16 — Deploy e Documentação (Projeto Final)
+Versão final e polida do portfólio (`semana_15_16/`) pronta para publicação:
+- **Tecnologias:** React, Vite, Tailwind CSS, React Router, Context API e Fetch API, integrados em uma SPA responsiva com tema persistente e projetos carregados da GitHub API.
+- **Fallback de SPA:** Os arquivos `vercel.json` e `public/_redirects` redirecionam rotas internas para `index.html`, evitando erros 404 ao recarregar páginas como `/projetos` e `/contato` em produção.
+- **Prints de Tela (Desktop e Mobile):** Espaço preparado para documentar as versões Desktop e Mobile do projeto após a publicação.
+
 ## Reflexões Técnicas (Para Pensar)
 
 ### Semana 08 — Abordagem Imperativa vs. Declarativa e o Virtual DOM
@@ -76,6 +95,9 @@ O `useEffect` é o local ideal para chamadas de API porque isola efeitos colater
 ### Semana 14 — Separação de Responsabilidades (Pages, Components e Services)
 Separar páginas (`pages`), componentes reutilizáveis (`components`) e lógica de API (`services`) aplica o princípio da responsabilidade única e evita código duplicado em um projeto React que está crescendo. Os `components` garantem consistência visual e reaproveitamento de interface em várias telas; as `pages` focam apenas na composição e no fluxo de cada rota; e os `services` isolam requisições HTTP e tratamento de erros em um único ponto. Essa estrutura facilita a manutenção, os testes e a troca de endpoints sem quebrar a interface.
 
+### Semana 15/16 — Impacto de Projetos Documentados e Publicados no Portfólio
+Ter um projeto publicado em produção comprova que o desenvolvedor sabe entregar uma aplicação real funcionando de ponta a ponta, e não apenas código local. Além disso, permite que qualquer pessoa teste a interface em segundos sem precisar configurar ambiente. O `README.md` costuma ser a primeira coisa que um recrutador ou líder técnico lê porque funciona como a vitrine e o cartão de visitas técnico do projeto: em poucos segundos, mostra qual problema o sistema resolve, quais tecnologias foram aplicadas, as decisões de arquitetura e o capricho na comunicação antes mesmo de alguém abrir uma linha de código.
+
 ## Arquivos do Repositório
 
 - `semana_08/`: Projeto React (Vite) contendo `src/App.jsx` e os componentes `Header`, `Footer`, `Card` e `Lista` em `src/components/`.
@@ -85,5 +107,6 @@ Separar páginas (`pages`), componentes reutilizáveis (`components`) e lógica 
 - `semana_12/`: Projeto React (Vite + Tailwind CSS + React Router) com layout compartilhado, rotas aninhadas e detalhes dinâmicos por `id`.
 - `semana_13/`: Projeto React (Vite + Tailwind CSS) que consome a PokeAPI com busca assíncrona, estados de requisição e tratamento de 404.
 - `semana_14/`: Portfólio React (Vite + Tailwind CSS + React Router) com tema persistente, integração à GitHub API e arquitetura modular.
+- `semana_15_16/`: Projeto Final do portfólio, polido e pronto para deploy, com fallbacks de SPA para Vercel e Netlify.
 - `.gitignore`: Configuração para ignorar dependências locais (`node_modules/`) e arquivos de build.
 - `README.md`: Documentação e estrutura explicativa completa do repositório.
