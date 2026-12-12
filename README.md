@@ -68,7 +68,11 @@ Portfólio modular (`semana_14/`) criado com React, Vite, Tailwind CSS e React R
 Versão final e polida do portfólio (`semana_15_16/`) pronta para publicação:
 - **Tecnologias:** React, Vite, Tailwind CSS, React Router, Context API e Fetch API, integrados em uma SPA responsiva com tema persistente e projetos carregados da GitHub API.
 - **Fallback de SPA:** Os arquivos `vercel.json` e `public/_redirects` redirecionam rotas internas para `index.html`, evitando erros 404 ao recarregar páginas como `/projetos` e `/contato` em produção.
-- **Prints de Tela (Desktop e Mobile):** Espaço preparado para documentar as versões Desktop e Mobile do projeto após a publicação.
+- **Prints de Tela (Desktop e Mobile):**
+
+![Versão Desktop](./docs/desktop.png)
+
+![Versão Mobile](./docs/mobile.png)
 
 ## Reflexões Técnicas (Para Pensar)
 
