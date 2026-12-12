@@ -70,9 +70,9 @@ Versão final e polida do portfólio (`semana_15_16/`) pronta para publicação:
 - **Fallback de SPA:** Os arquivos `vercel.json` e `public/_redirects` redirecionam rotas internas para `index.html`, evitando erros 404 ao recarregar páginas como `/projetos` e `/contato` em produção.
 - **Prints de Tela (Desktop e Mobile):**
 
-![Versão Desktop](./docs/desktop.png)
+<img src="./docs/desktop.png" alt="Versão Desktop" width="540" />
 
-![Versão Mobile](./docs/mobile.png)
+<img src="./docs/mobile.png" alt="Versão Mobile" width="230" />
 
 ## Reflexões Técnicas (Para Pensar)
 
