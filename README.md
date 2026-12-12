@@ -39,6 +39,12 @@ Aplicação de página única (`semana_12/`) com React Router e Tailwind CSS:
 - **Layout Reutilizável:** O componente `Layout` concentra navegação e rodapé, enquanto o `Outlet` renderiza cada rota filha sem repetir a estrutura.
 - **Rota Dinâmica:** A rota `/item/:id` usa `useParams` para encontrar dados na fonte única `ITENS` e exibir os detalhes de cada item.
 
+### Semana 13 — Consumo de API Pública
+Buscador de Pokémon (`semana_13/`) usando React, Vite, Tailwind CSS e a PokeAPI:
+- **Integração Assíncrona:** Uma única função com `fetch`, `async/await`, `try/catch/finally` atende o carregamento inicial e as buscas do formulário.
+- **Estados de Requisição:** A interface trata visualmente `loading`, `error` e `success`, exibindo sprite oficial, dados físicos, tipos e atributos base do Pokémon.
+- **Não Encontrado:** Respostas `404` e buscas vazias mostram uma mensagem amigável com botão para limpar o estado e iniciar nova pesquisa.
+
 ## Reflexões Técnicas (Para Pensar)
 
 ### Semana 08 — Abordagem Imperativa vs. Declarativa e o Virtual DOM
@@ -58,6 +64,9 @@ Omitir o array de dependências do `useEffect` faz com que o efeito execute apó
 ### Semana 12 — Roteamento Tradicional vs. SPA com React Router
 No roteamento tradicional do HTML, cada clique em um link faz uma nova requisição HTTP ao servidor, baixa um arquivo `.html` completo e recarrega toda a página, causando a sensação de tela piscando e a perda do estado mantido em memória. Em uma SPA com React Router, o navegador carrega um único `index.html` inicial e o JavaScript intercepta a mudança de URL pela History API, trocando apenas os componentes necessários de forma instantânea, sem recarregar a página e preservando o estado da aplicação.
 
+### Semana 13 — useEffect para APIs, try/catch e response.ok
+O `useEffect` é o local ideal para chamadas de API porque isola efeitos colaterais, como requisições externas, do ciclo puro de renderização do JSX. Assim, é possível controlar quando a chamada acontece, por exemplo somente uma vez na montagem com `[]`, sem provocar requisições infinitas a cada re-render. A API `fetch` só rejeita a Promise e chega ao `catch` em falhas de rede, como falta de internet, DNS ou bloqueio CORS; respostas HTTP `404` ou `500` ainda são consideradas concluídas. Por isso, checar `!response.ok` e lançar um erro manualmente garante que erros HTTP também sejam tratados pelo `try/catch` e exibidos com segurança ao usuário.
+
 ## Arquivos do Repositório
 
 - `semana_08/`: Projeto React (Vite) contendo `src/App.jsx` e os componentes `Header`, `Footer`, `Card` e `Lista` em `src/components/`.
@@ -65,5 +74,6 @@ No roteamento tradicional do HTML, cada clique em um link faz uma nova requisiç
 - `semana_10/`: Projeto React (Vite + Tailwind CSS) com os componentes `Contador` e `Carrinho`, incluindo checkout controlado e validação.
 - `semana_11/`: Projeto React (Vite + Tailwind CSS) com lifting state up, gerenciador de tarefas, sincronização de título e timer com cleanup.
 - `semana_12/`: Projeto React (Vite + Tailwind CSS + React Router) com layout compartilhado, rotas aninhadas e detalhes dinâmicos por `id`.
+- `semana_13/`: Projeto React (Vite + Tailwind CSS) que consome a PokeAPI com busca assíncrona, estados de requisição e tratamento de 404.
 - `.gitignore`: Configuração para ignorar dependências locais (`node_modules/`) e arquivos de build.
 - `README.md`: Documentação e estrutura explicativa completa do repositório.
