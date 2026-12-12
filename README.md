@@ -45,6 +45,12 @@ Buscador de Pokémon (`semana_13/`) usando React, Vite, Tailwind CSS e a PokeAPI
 - **Estados de Requisição:** A interface trata visualmente `loading`, `error` e `success`, exibindo sprite oficial, dados físicos, tipos e atributos base do Pokémon.
 - **Não Encontrado:** Respostas `404` e buscas vazias mostram uma mensagem amigável com botão para limpar o estado e iniciar nova pesquisa.
 
+### Semana 14 — Entrega Parcial do Projeto Final (Portfólio)
+Portfólio modular (`semana_14/`) criado com React, Vite, Tailwind CSS e React Router:
+- **Arquitetura Limpa:** A organização separa `components`, `pages`, `services`, `contexts` e `hooks`, preservando responsabilidades bem definidas.
+- **Tema Persistente:** O `ThemeContext` controla o tema claro/escuro, aplica a classe `dark` ao documento e salva a preferência no `localStorage`.
+- **Projetos Dinâmicos:** Um serviço e custom hook conectam a página de projetos à API pública do GitHub para listar automaticamente os repositórios.
+
 ## Reflexões Técnicas (Para Pensar)
 
 ### Semana 08 — Abordagem Imperativa vs. Declarativa e o Virtual DOM
@@ -67,6 +73,9 @@ No roteamento tradicional do HTML, cada clique em um link faz uma nova requisiç
 ### Semana 13 — useEffect para APIs, try/catch e response.ok
 O `useEffect` é o local ideal para chamadas de API porque isola efeitos colaterais, como requisições externas, do ciclo puro de renderização do JSX. Assim, é possível controlar quando a chamada acontece, por exemplo somente uma vez na montagem com `[]`, sem provocar requisições infinitas a cada re-render. A API `fetch` só rejeita a Promise e chega ao `catch` em falhas de rede, como falta de internet, DNS ou bloqueio CORS; respostas HTTP `404` ou `500` ainda são consideradas concluídas. Por isso, checar `!response.ok` e lançar um erro manualmente garante que erros HTTP também sejam tratados pelo `try/catch` e exibidos com segurança ao usuário.
 
+### Semana 14 — Separação de Responsabilidades (Pages, Components e Services)
+Separar páginas (`pages`), componentes reutilizáveis (`components`) e lógica de API (`services`) aplica o princípio da responsabilidade única e evita código duplicado em um projeto React que está crescendo. Os `components` garantem consistência visual e reaproveitamento de interface em várias telas; as `pages` focam apenas na composição e no fluxo de cada rota; e os `services` isolam requisições HTTP e tratamento de erros em um único ponto. Essa estrutura facilita a manutenção, os testes e a troca de endpoints sem quebrar a interface.
+
 ## Arquivos do Repositório
 
 - `semana_08/`: Projeto React (Vite) contendo `src/App.jsx` e os componentes `Header`, `Footer`, `Card` e `Lista` em `src/components/`.
@@ -75,5 +84,6 @@ O `useEffect` é o local ideal para chamadas de API porque isola efeitos colater
 - `semana_11/`: Projeto React (Vite + Tailwind CSS) com lifting state up, gerenciador de tarefas, sincronização de título e timer com cleanup.
 - `semana_12/`: Projeto React (Vite + Tailwind CSS + React Router) com layout compartilhado, rotas aninhadas e detalhes dinâmicos por `id`.
 - `semana_13/`: Projeto React (Vite + Tailwind CSS) que consome a PokeAPI com busca assíncrona, estados de requisição e tratamento de 404.
+- `semana_14/`: Portfólio React (Vite + Tailwind CSS + React Router) com tema persistente, integração à GitHub API e arquitetura modular.
 - `.gitignore`: Configuração para ignorar dependências locais (`node_modules/`) e arquivos de build.
 - `README.md`: Documentação e estrutura explicativa completa do repositório.
