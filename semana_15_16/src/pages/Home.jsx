@@ -10,7 +10,7 @@ function Home() {
   return (
     <section className="mx-auto max-w-6xl">
       <div className="rounded-3xl bg-gradient-to-br from-indigo-600 to-violet-700 p-8 text-white shadow-2xl shadow-indigo-500/20 sm:p-12">
-        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-indigo-100">Entrega parcial do projeto final</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-indigo-100">Portfólio final</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">Arthur Araújo</h1>
         <p className="mt-3 text-xl text-indigo-100">Engenharia de Software / Front-end</p>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-indigo-50">Portfólio construído com uma arquitetura modular, navegação de SPA, tema persistente e dados reais da GitHub API.</p>
